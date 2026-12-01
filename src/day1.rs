@@ -10,7 +10,7 @@ pub fn analise_id_list(ids: &[usize], count: usize) -> (usize, usize) {
     }
 
     let mut map_as_array: Vec<(usize, usize)> = map.into_iter().collect();
-    map_as_array.sort_by(|a, b| a.1.cmp(&b.1));
+    map_as_array.sort_by_key(|a| a.1);
 
     let least_common: usize = map_as_array.iter()
         .take(count)
