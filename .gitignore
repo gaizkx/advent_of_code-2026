@@ -1,1 +1,5 @@
 /target
+
+# Inputs de los retos
+/inputs/*
+!/inputs/.gitkeep
