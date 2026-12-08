@@ -2,6 +2,9 @@
 
 My solutions to [Advent of Code 2026](https://adventofcode.com/2026), written in Rust.
 
+I explain every solution (in Spanish) on my blog:
+[gaizka.blog](https://gaizka.blog/retos/advent-of-code-2026/?utm_source=github&utm_content=advent-of-code-2026).
+
 ## Usage
 
 Puzzle inputs are personal and not committed. Download yours from
