@@ -1,6 +1,7 @@
 use std::{fmt::Display, path::Path};
 
-use advent_of_code_2026::{day1, day2, day3, utils::exercise_result::ExResult};
+use advent_of_code_2026::exercises::{day1, day2, day3};
+use advent_of_code_2026::utils::exercise_result::ExResult;
 
 fn main() {
     println!("Hello, Advent of Code 2026!\n");

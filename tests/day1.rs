@@ -1,4 +1,4 @@
-use advent_of_code_2026::day1::analise_id_list;
+use advent_of_code_2026::exercises::day1::analise_id_list;
 
 #[test]
 fn day1_part1_test() {

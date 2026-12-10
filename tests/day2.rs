@@ -1,4 +1,4 @@
-use advent_of_code_2026::day2::{calc_robot_linear_distance, rearrange_robot_program};
+use advent_of_code_2026::exercises::day2::{calc_robot_linear_distance, rearrange_robot_program};
 
 #[test]
 pub fn example_programs_test() {

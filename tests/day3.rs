@@ -1,4 +1,4 @@
-use advent_of_code_2026::day3::{count_rotated_squares, count_squares};
+use advent_of_code_2026::exercises::day3::{count_rotated_squares, count_squares};
 
 #[test]
 fn count_squares_test() {
