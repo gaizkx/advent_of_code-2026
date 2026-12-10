@@ -1,5 +1,18 @@
+use crate::utils::exercise_result::ExResult;
+
 const ALPHABET: &str = "roygbv";
 const START: char = 'r';
+
+pub fn solve(robot_program: &str) -> ExResult<usize> {
+    let robot_program = robot_program.trim();
+
+    let part1 = calc_robot_linear_distance(robot_program);
+
+    let rearranged = rearrange_robot_program(robot_program);
+    let part2 = calc_robot_linear_distance(&rearranged);
+
+    ExResult { part1, part2 }
+}
 
 fn distance_between(a: char, b: char) -> usize {
     let ai = ALPHABET.find(a).unwrap();

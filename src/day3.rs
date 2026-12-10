@@ -1,6 +1,22 @@
 use crate::utils::point::Point;
+use crate::utils::exercise_result::ExResult;
 
 const TREE: u8 = b'#';
+
+pub fn solve(map: &str) -> ExResult<usize> {
+    let mut map = map.to_owned();
+
+    let height = map.lines().count();
+    let width = map.lines().next().unwrap().trim().len();
+
+    // Eliminar los saltos de línea
+    map.retain(|c| !c.is_whitespace());
+
+    let part1 = count_squares(&map, width, height);
+    let part2 = count_rotated_squares(&map, width, height);
+
+    ExResult { part1, part2 }
+}
 
 pub fn count_squares(map: &str, width: usize, height: usize) -> usize {
     let map: Vec<u8> = map.bytes().collect();

@@ -1,5 +1,17 @@
 use std::collections::HashMap;
 
+use crate::utils::exercise_result::ExResult;
+
+pub fn solve(input: &str) -> ExResult<usize> {
+    let ids: Vec<usize> = input.lines()
+        .map(|line| line.parse().unwrap())
+        .collect();
+
+    let (part1, part2) = analise_id_list(&ids, 3);
+
+    ExResult { part1, part2 }
+}
+
 // Devuelve una tupla con la multiplicación de los valores más comunes en 0,
 // y la multiplicación de los valores menos comunes en 1
 pub fn analise_id_list(ids: &[usize], count: usize) -> (usize, usize) {
