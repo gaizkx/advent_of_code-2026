@@ -10,7 +10,7 @@ pub struct Point {
 impl Point {
     // Convierte el punto en un index gracias al `width`
     pub fn as_index(&self, width: usize) -> usize {
-        return self.x + self.y * width;
+        self.x + self.y * width
     }
 }
 
