@@ -1,6 +1,6 @@
 use std::{fmt::Display, path::Path};
 
-use advent_of_code_2026::exercises::{day1, day2, day3};
+use advent_of_code_2026::exercises::{day1, day2, day3, day4};
 use advent_of_code_2026::utils::exercise_result::ExResult;
 
 fn main() {
@@ -9,6 +9,7 @@ fn main() {
     solve_day(1, day1::solve);
     solve_day(2, day2::solve);
     solve_day(3, day3::solve);
+    solve_day(4, day4::solve);
 }
 
 fn solve_day<T: Display>(day: usize, solver: fn (&str) -> ExResult<T>) {
