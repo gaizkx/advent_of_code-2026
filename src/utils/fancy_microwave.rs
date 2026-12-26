@@ -1,4 +1,4 @@
-use std::ops::Add;
+use std::{ops::Add, str::FromStr};
 
 #[derive(Debug, PartialEq)]
 pub enum FAButton {
@@ -11,14 +11,14 @@ pub enum FAButton {
 }
 
 impl FAButton {
-    pub fn press (&self, current: usize, limit_display_size: bool) -> usize {
+    pub fn press(&self, current: usize, limit_display_size: bool) -> usize {
         let result = match self {
             FAButton::AddNumber(n) => {
                 let n = n.to_string();
                 let display = current.to_string().add(&n);
 
                 display.parse().unwrap()
-            },
+            }
             FAButton::MultiplyBy(n) => current * n,
             FAButton::DivideBy(n) => current / n,
             FAButton::ReplaceBy(a, b) => {
@@ -27,7 +27,7 @@ impl FAButton {
                 let display = current.to_string().replace(&a, &b);
 
                 display.parse().unwrap()
-            },
+            }
             FAButton::ToOctal => format!("{current:o}").parse().unwrap(),
             FAButton::BackSpace => current / 10,
         };
@@ -40,10 +40,10 @@ impl FAButton {
     }
 }
 
-impl TryFrom<&str> for FAButton {
-    type Error = ();
+impl FromStr for FAButton {
+    type Err = ();
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         let value = value.trim_prefix('[').trim_suffix(']');
 
         if value == "oct" {
@@ -55,23 +55,27 @@ impl TryFrom<&str> for FAButton {
         }
 
         if let Some(stripped) = value.strip_prefix('*') {
-            return stripped.parse::<usize>()
+            return stripped
+                .parse::<usize>()
                 .map(FAButton::MultiplyBy)
                 .map_err(|_| ());
         }
 
         if let Some(stripped) = value.strip_prefix('/') {
-            return stripped.parse::<usize>()
+            return stripped
+                .parse::<usize>()
                 .map(FAButton::DivideBy)
                 .map_err(|_| ());
         }
 
         if value.contains("->") {
-            let Some(parts) = value.split("->")
+            let Some(parts) = value
+                .split("->")
                 .map(|s| s.parse().ok())
-                .collect::<Option<Vec<usize>>>() else {
-                    return Err(());
-                };
+                .collect::<Option<Vec<usize>>>()
+            else {
+                return Err(());
+            };
 
             if parts.len() != 2 {
                 return Err(());
@@ -80,7 +84,8 @@ impl TryFrom<&str> for FAButton {
             return Ok(FAButton::ReplaceBy(parts[0], parts[1]));
         }
 
-        value.parse::<usize>()
+        value
+            .parse::<usize>()
             .map(FAButton::AddNumber)
             .map_err(|_| ())
     }

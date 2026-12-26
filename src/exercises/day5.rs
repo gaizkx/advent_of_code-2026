@@ -1,16 +1,21 @@
-use std::collections::HashSet;
+use std::{collections::HashSet, str::FromStr};
 
 use crate::utils::{exercise_result::ExResult, fancy_microwave::FAButton};
 
 pub fn solve(input: &str) -> ExResult<usize> {
-    let Some(buttons): Option<Vec<FAButton>> = input.split(' ')
+    let Some(buttons): Option<Vec<FAButton>> = input
+        .split(' ')
         .filter(|b| !b.trim().is_empty())
-        .map(|b| FAButton::try_from(b).ok())
-        .collect() else {
-            panic!("No se ha podido cargar el input");
-        };
+        .map(|b| FAButton::from_str(b).ok())
+        .collect()
+    else {
+        panic!("No se ha podido cargar el input");
+    };
 
-    ExResult { part1: solve_part1(&buttons), part2: solve_part2(&buttons) }
+    ExResult {
+        part1: solve_part1(&buttons),
+        part2: solve_part2(&buttons),
+    }
 }
 
 fn solve_part1(buttons: &[FAButton]) -> usize {

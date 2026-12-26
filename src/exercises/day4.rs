@@ -3,9 +3,7 @@ use crate::utils::exercise_result::ExResult;
 const ZERO_BYTE: u8 = b'?';
 
 pub fn solve(input: &str) -> ExResult<usize> {
-    let part1 = input.lines()
-        .map(calc_min_instructions)
-        .sum();
+    let part1 = input.lines().map(calc_min_instructions).sum();
 
     let mut long_barcode = input.to_owned();
     // Quitar saltos de línea

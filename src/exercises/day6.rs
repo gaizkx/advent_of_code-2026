@@ -8,13 +8,13 @@ use petgraph::{
 use crate::utils::{exercise_result::ExResult, point::Point};
 
 const P1_REAL_COORDS: Point<i32> = Point { x: 47, y: 30 };
-const P2_REAL_COORDS: Point<i32> = Point { x: 29, y: 59 };
-const P3_REAL_COORDS: Point<i32> = Point { x: 56, y: 35 };
+// const P2_REAL_COORDS: Point<i32> = Point { x: 29, y: 59 };
+// const P3_REAL_COORDS: Point<i32> = Point { x: 56, y: 35 };
 
 pub fn solve(input: &str) -> ExResult<String> {
     let input: Vec<(u32, u32)> = input
         .lines()
-        .map(|l| {
+        .flat_map(|l| {
             let data: Vec<&str> = l.trim().split('-').collect();
 
             let a: u32 = data[0].parse().unwrap();
@@ -24,7 +24,6 @@ pub fn solve(input: &str) -> ExResult<String> {
                 .map(|n| (a, n))
                 .collect::<Vec<(u32, u32)>>()
         })
-        .flatten()
         .collect();
 
     ExResult {
@@ -111,9 +110,7 @@ fn solve_part2(input: &[(u32, u32)]) -> Point<i32> {
 
     let traslation = Point { x: -1, y: 1 };
 
-    let pt_rc = (pt_lc - p1_lc) * traslation + P1_REAL_COORDS;
-
-    pt_rc
+    (pt_lc - p1_lc) * traslation + P1_REAL_COORDS
 }
 
 fn calc_coordinates(

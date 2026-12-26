@@ -1,5 +1,5 @@
-use crate::utils::point::Point;
 use crate::utils::exercise_result::ExResult;
+use crate::utils::point::Point;
 
 const TREE: u8 = b'#';
 
@@ -24,7 +24,9 @@ pub fn count_squares(map: &str, width: usize, height: usize) -> usize {
     let mut squares = 0;
 
     for (i, item) in map.iter().enumerate() {
-        if *item != TREE { continue; }
+        if *item != TREE {
+            continue;
+        }
 
         let x = i % width;
         let y = i / width;
@@ -36,7 +38,7 @@ pub fn count_squares(map: &str, width: usize, height: usize) -> usize {
             let bl = i + spacing * width;
             let br = i + spacing * (width + 1);
 
-            if map[tr] == TREE && map[bl] == TREE &&  map[br] == TREE {
+            if map[tr] == TREE && map[bl] == TREE && map[br] == TREE {
                 squares += 1;
             }
         }
@@ -51,9 +53,14 @@ pub fn count_rotated_squares(map: &str, width: usize, height: usize) -> usize {
     let mut squares = 0;
 
     for (i, item) in map.iter().enumerate() {
-        if *item != TREE { continue; }
+        if *item != TREE {
+            continue;
+        }
 
-        let p = Point {x: i % width, y: i / width};
+        let p = Point {
+            x: i % width,
+            y: i / width,
+        };
 
         let max_h_spacing = (width - p.x).min(height - p.y) - 1;
 
@@ -61,11 +68,14 @@ pub fn count_rotated_squares(map: &str, width: usize, height: usize) -> usize {
             let max_v_spacing = p.x.min(height - p.y - h_spacing - 1);
 
             for v_spacing in 0..=max_v_spacing {
-                let step_h = Point {x: h_spacing, y: v_spacing};
+                let step_h = Point {
+                    x: h_spacing,
+                    y: v_spacing,
+                };
 
                 // step_v separado en dos porque Point solo soporta naturales
-                let step_v1 = Point {x: 0, y: h_spacing};
-                let step_v2 = Point {x: v_spacing, y: 0};
+                let step_v1 = Point { x: 0, y: h_spacing };
+                let step_v2 = Point { x: v_spacing, y: 0 };
 
                 let tr = (p + step_h).as_index(width);
                 // tomar step_v1 - step_v2 como un único step_v

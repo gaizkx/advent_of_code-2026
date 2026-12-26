@@ -3,9 +3,7 @@ use std::collections::HashMap;
 use crate::utils::exercise_result::ExResult;
 
 pub fn solve(input: &str) -> ExResult<usize> {
-    let ids: Vec<usize> = input.lines()
-        .map(|line| line.parse().unwrap())
-        .collect();
+    let ids: Vec<usize> = input.lines().map(|line| line.parse().unwrap()).collect();
 
     let (part1, part2) = analise_id_list(&ids, 3);
 
@@ -24,12 +22,10 @@ pub fn analise_id_list(ids: &[usize], count: usize) -> (usize, usize) {
     let mut map_as_array: Vec<(usize, usize)> = map.into_iter().collect();
     map_as_array.sort_by_key(|a| a.1);
 
-    let least_common: usize = map_as_array.iter()
-        .take(count)
-        .map(|(id, _)| id)
-        .product();
+    let least_common: usize = map_as_array.iter().take(count).map(|(id, _)| id).product();
 
-    let most_common: usize = map_as_array.iter()
+    let most_common: usize = map_as_array
+        .iter()
         .rev()
         .take(count)
         .map(|(id, _)| id)
