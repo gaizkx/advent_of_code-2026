@@ -14,7 +14,7 @@ fn main() {
     solve_day(6, day6::solve);
 }
 
-fn solve_day<T: Display>(day: usize, solver: fn (&str) -> ExResult<T>) {
+fn solve_day<T: Display>(day: usize, solver: fn(&str) -> ExResult<T>) {
     println!("=== DAY {day:02} ===");
 
     let Some(input) = load_input_file(day) else {
@@ -34,7 +34,10 @@ fn load_input_file(day: usize) -> Option<String> {
     let output = std::fs::read_to_string(path).ok();
 
     if output.is_none() {
-        eprintln!("ERROR: {} does not exist, could not run Day 3", path.display());
+        eprintln!(
+            "ERROR: {} does not exist, could not run Day {day}",
+            path.display()
+        );
     }
 
     output
