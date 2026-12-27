@@ -110,7 +110,7 @@ fn solve_part2(input: &[(u32, u32)]) -> Point<i32> {
 
     let traslation = Point { x: -1, y: 1 };
 
-    (pt_lc - p1_lc) * traslation + P1_REAL_COORDS
+    (pt_lc - p1_lc).invert() * traslation + P1_REAL_COORDS
 }
 
 fn calc_coordinates(

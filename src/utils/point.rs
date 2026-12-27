@@ -6,6 +6,15 @@ pub struct Point<T = usize> {
     pub y: T,
 }
 
+impl<T> Point<T> {
+    pub fn invert(self) -> Self {
+        Point {
+            x: self.y,
+            y: self.x,
+        }
+    }
+}
+
 impl<T: Mul<Output = T>> Mul for Point<T> {
     type Output = Self;
 
